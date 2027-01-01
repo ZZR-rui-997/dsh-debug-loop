@@ -1,6 +1,6 @@
 {
   "name": "dsh-debug-loop",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Generic debugging discipline: build the right feedback loop before changing anything, gate on a minimal repro, and suspect the architecture after three failed fixes.",
   "type": "module",
   "license": "MIT",
@@ -42,7 +42,10 @@
     "README.md",
     "README.zh.md",
     "THIRD_PARTY.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/*.pyc",
+    "!**/__pycache__",
+    "!skills/**/assets/case-gallery/**"
   ],
   "engines": {
     "dsh": ">=0.2.2-rc.1 <0.5.0",

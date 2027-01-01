@@ -9,7 +9,6 @@ description: >
   形态来源：obra systematic-debugging（四 Phase 骨架）+ mattpocock diagnosing-bugs
   （反馈回路十法），2026-12-12 能力对标审计吸收（verdicts/头部A批.md，L3 原文抽验过）。
   触发词：调 bug / 排查 / 报错 / 出错了 / 崩了 / 挂了 / 跑挂 / 白跑了 / 空转 / 结果不对 / 数值异常 / 数据不对 / NaN / 发散了 / 报 Traceback / 贴个报错 / 为什么跑不通 / 为什么和昨天不一样 / 昨天还能跑 / debug / 反馈回路 / 最小重现 / 复现 / 定位问题 / 找原因。
-allowed-tools: Bash, Read, Glob, Grep, Edit
 ---
 
 # Debug Loop — 先造反馈回路，再修 bug
@@ -44,6 +43,9 @@ allowed-tools: Bash, Read, Glob, Grep, Edit
 10. 最小新工程：以上都不收敛时，从空目录逐步加回组件直到红——那时加进去的
     最后一件就是嫌疑。
 
+肥日志别直接整文件读进主窗口：先用 `python <DSH_HOME>\tools\log_slim.py <log>`
+留错误行+上下文+首尾摘要（保留原行号、标出省略区间，纯标准库离线跑），再针对命中行精读。
+
 回路要求：**稳定**（每次跑结果一致）、**可红可绿**（改对了真的会变绿）、**快速**
 （分钟级内；跑不动就继续缩）。
 
@@ -54,6 +56,8 @@ allowed-tools: Bash, Read, Glob, Grep, Edit
 - 顺手检查同类病灶（同一根因通常有多个症状点，一次修全）。
 
 ## 四、Phase 4 固化
+
+- **shell 引号吞字防线（J11-4）**：含反引号/`$(` 的文本写入脚本或文档后，用 `python -B <DSH_HOME>\skills\debug-loop\scripts\check_shell_write.py` 预检命令（`--command-file`）或写后核验（`--written <文件> --must-contain <关键子串>`），写文件优先单引号 heredoc 或 Python `Path.write_text`。
 
 - 回归锚：把最小重现变成一条常驻测试/脚本（防复发），登记进项目基准清单。
 - 翻车坑满 2 次 → 才值得固化成 skill/规程条目（AGENTS §四-b）；
